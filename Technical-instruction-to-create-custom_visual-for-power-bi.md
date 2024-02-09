@@ -12,7 +12,7 @@ The two files are important in this project
 1. capabilities.json file, which describes the visual to the host
 1. src/barchart.ts file, which contains the visual's API
 
-### Capabilities file
+## Capabilities file
 The _capabilities.json_ file is where we bind data to the host. We describe the kind of data fields it accepts and what features the visual should have.
 
 Variables are defined and bound in the [dataRoles](https://learn.microsoft.com/en-us/power-bi/developer/visuals/capabilities#dataroles-define-the-data-fields-that-your-visual-expects) section of the capabilities file.
