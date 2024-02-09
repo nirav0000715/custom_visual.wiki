@@ -190,9 +190,7 @@ let defaultSettings: BarChartSettings = {
 ```
 
 ## Visual Transform
-the data structures are defined, we need to map data onto them using the visualTransform function.This function receives data from the data view and transforms it to a format the visual can use. 
-
-This function is called whenever the visual is updated.
+The data structures have been established, and the next step involves mapping data onto them through the visualTransform function. This function takes data from the data view and converts it into a format suitable for the visual's use. It gets invoked each time the visual undergoes an update.
 
 ```
 /**
@@ -270,7 +268,7 @@ function visualTransform(options: VisualUpdateOptions, host: IVisualHost): BarCh
 }
 ```
 ## Render the visual
-Once the data is defined, we render the visual using the BarChart class that implements theIVisual interface. It contains a constructor method that creates the visual and an update method that is called each time the visual reloads. Before rendering the visual, we have to declare the members of the class:
+After defining the data, we proceed to display the visual by utilizing the BarChart class, which adheres to the IVisual interface. The class encompasses a constructor method responsible for creating the visual and an update method that executes whenever the visual undergoes a reload. Prior to rendering the visual, it is necessary to declare the class members:
 ```
 export class BarChart implements IVisual {
     private svg: Selection<any>;
@@ -297,7 +295,7 @@ export class BarChart implements IVisual {
  }
 ```
 ## Construct the visual
-The constructor function is called only once, when the visual is rendered for the first time. It creates empty SVG containers for the bar chart and the X-axis. Notice that it uses the d3 library to render the SVG.
+The constructor function is invoked only once, during the initial rendering of the visual. It establishes blank SVG containers for both the bar chart and the X-axis. It's noteworthy that the d3 library is employed to render the SVG components.
 
 ```
 /**
@@ -326,17 +324,17 @@ The constructor function is called only once, when the visual is rendered for th
 ```
 
 ##Update the visual 
-The update method is called every time the size of the visual or one of its values changes.
+The update method gets invoked each time there is a change in the visual's size or any of its values.
 
 ##Scaling
-We need to scale the visual so that the number of bars and current values fit into the defined width and height limits of the visual.
+It's essential to scale the visual, ensuring that the number of bars and current values align within the specified width and height constraints of the visual.
 
-To calculate the scale, we use the scaleLinear and scaleBand methods that were imported earlier from the d3-scale library.
+To compute the scale, we utilize the scaleLinear and scaleBand methods, which were previously imported from the d3-scale library.
 
-The viewModel.datamax value holds the largest value of all current data points. This value is used to determine the height of the y axis. The scaling for the width of the x axis is determined by the number of categories bound to the visual in the barchartdatapoint interface.
+The viewModel.datamax value contains the highest value among all current data points. This value is employed to establish the height of the y-axis. The scaling for the width of the x-axis is determined by the count of categories linked to the visual in the barchartdatapoint interface.
 
 ##Other update features
-In addition to scaling, the update method also handles selections and colors.
+Alongside scaling, the update method also manages selections and colors.
 ```
 /**
      * Updates the state of the visual. Every sequential databinding and resize will call update.
@@ -432,7 +430,8 @@ In addition to scaling, the update method also handles selections and colors.
 
 ##Populate properties pane
 
-The final method in the IVisual function is getFormattingModel. This method builds and returns a modern format pane formatting model object containing all the format pane components and properties. It then places the object inside the Format pane. In our case, we create format cards for enableAxis and colorSelector, including formatting properties for show and fill, according to the "objects" in the capabilities.json file.
+
+The concluding function within the IVisual structure is getFormattingModel. This function constructs and provides a contemporary format pane formatting model object encompassing all the format pane elements and properties. Subsequently, it positions the object within the Format pane. In our scenario, we generate format cards for enableAxis and colorSelector, incorporating formatting attributes for show and fill, in accordance with the "objects" specified in the capabilities.json file.
 
 ```
 /** Gets the settings to display in the formatting pane */
@@ -531,7 +530,7 @@ The final method in the IVisual function is getFormattingModel. This method buil
 ```
 ##Populate the properties pane using the formatting model Utils
 
-Declare formatting properties and their values in a formatting settings class:
+Define properties and their corresponding values within a class dedicated to formatting settings:
 ```
 import powerbi from "powerbi-visuals-api";
 import { dataViewWildcard } from "powerbi-visuals-utils-dataviewutils";
@@ -613,7 +612,7 @@ export class BarChartSettingsModel extends FormattingSettingsModel {
     }
 }
 ```
-Build and create the formatting settings service model in the visual's constructor method. The formatting settings service receives the barChart format settings and converts them into a FormattingModel object that's returned in the getFormattingModel API.
+Construct and generate the formatting settings service model within the constructor method of the visual. The formatting settings service takes the barChart format settings and transforms them into a FormattingModel object, which is then returned in the getFormattingModel API.
 ```
 import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel";
     
@@ -631,7 +630,7 @@ import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel
     }
 ```
 
-Update the formatting settings model using update API. Call the Update API each time a formatting property in the properties pane is changed. Create bar chart selectors data points and populate them in formatting settings model:
+Modify the formatting settings model using the update API. Invoke the Update API whenever there is a change in a formatting property within the properties pane. Generate bar chart selectors data points and populate them in the formatting settings model:
 ```
 // declare formatting settings model for bar chart 
     private formattingSettings: BarChartSettingsModel;
@@ -648,7 +647,7 @@ Update the formatting settings model using update API. Call the Update API each 
     }
 ```
 
-Finally, the new API getFormattingModel is a simple line of code using the formatting settings service and current formatting settings model that was created in the update API above.
+Ultimately, the new API getFormattingModel is a straightforward line of code utilizing the formatting settings service and the existing formatting settings model crafted in the preceding update API.
 ```
 public getFormattingModel(): powerbi.visuals.FormattingModel {
         return this.formattingSettingsService.buildFormattingModel(this.formattingSettings);
