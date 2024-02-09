@@ -772,3 +772,5 @@ export function getCategoricalObjectValue<T>(category: DataViewCategoryColumn, i
 ```
 
 
+Below is the final visual image :
+![image](https://github.com/nirav0000715/custom_visual/assets/21189089/fe085dab-f69c-4402-9560-ba47941d2944)
